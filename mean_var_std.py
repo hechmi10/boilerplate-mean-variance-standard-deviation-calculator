@@ -1,36 +1,45 @@
-import math
+import numpy as np
 
 
 def calculate(numbers):
-    if len(numbers) != 9:
+    array = np.array(numbers)
+
+    if array.size != 9:
         raise ValueError("List must contain nine numbers.")
 
-    rows = [numbers[index:index + 3] for index in range(0, 9, 3)]
-    columns = [[row[index] for row in rows] for index in range(3)]
-    groups = (columns, rows, [numbers])
-
-    def calculate_statistic(group, statistic):
-        if statistic == "mean":
-            return sum(group) / len(group)
-        if statistic == "variance":
-            average = sum(group) / len(group)
-            return sum((value - average) ** 2 for value in group) / len(group)
-        if statistic == "standard deviation":
-            average = sum(group) / len(group)
-            variance = sum((value - average) ** 2 for value in group) / len(group)
-            return math.sqrt(variance)
-        if statistic == "max":
-            return max(group)
-        if statistic == "min":
-            return min(group)
-        return sum(group)
+    array = array.reshape(3, 3)
 
     calculations = {
-        statistic: [
-            [calculate_statistic(group, statistic) for group in axis_groups]
-            for axis_groups in groups
-        ]
-        for statistic in ("mean", "variance", "standard deviation", "max", "min", "sum")
+        "mean": [
+            np.mean(array, axis=0).tolist(),
+            np.mean(array, axis=1).tolist(),
+            np.mean(array).item(),
+        ],
+        "variance": [
+            np.var(array, axis=0).tolist(),
+            np.var(array, axis=1).tolist(),
+            np.var(array).item(),
+        ],
+        "standard deviation": [
+            np.std(array, axis=0).tolist(),
+            np.std(array, axis=1).tolist(),
+            np.std(array).item(),
+        ],
+        "max": [
+            np.max(array, axis=0).tolist(),
+            np.max(array, axis=1).tolist(),
+            np.max(array).item(),
+        ],
+        "min": [
+            np.min(array, axis=0).tolist(),
+            np.min(array, axis=1).tolist(),
+            np.min(array).item(),
+        ],
+        "sum": [
+            np.sum(array, axis=0).tolist(),
+            np.sum(array, axis=1).tolist(),
+            np.sum(array).item(),
+        ],
     }
 
     return calculations
